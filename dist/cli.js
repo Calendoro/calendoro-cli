@@ -451,6 +451,20 @@ function mcpInstall(path, client, entry) {
 }
 // packages/cli/src/route-table.ts
 var cliRoutes = {
+	"getMe": {
+		"method": "GET",
+		"path": "/v1/users/me",
+		"summary": "Get my profile",
+		"idempotent": false,
+		"scope": "users:read"
+	},
+	"updateMe": {
+		"method": "PATCH",
+		"path": "/v1/users/me",
+		"summary": "Update my profile",
+		"idempotent": false,
+		"scope": "users:write"
+	},
 	"getApiIdentity": {
 		"method": "GET",
 		"path": "/v1/me",
@@ -640,6 +654,426 @@ var cliRoutes = {
 		"idempotent": true,
 		"scope": "webhooks:write"
 	},
+	"parityListPatchTests": {
+		"method": "GET",
+		"path": "/v1/parity/patch-tests",
+		"summary": "List patch tests",
+		"idempotent": false,
+		"scope": "event_types:read"
+	},
+	"parityRecordPatchTest": {
+		"method": "POST",
+		"path": "/v1/parity/patch-tests",
+		"summary": "Record a patch test",
+		"idempotent": true,
+		"scope": "event_types:write"
+	},
+	"parityListStaffOverrides": {
+		"method": "GET",
+		"path": "/v1/parity/event-types/:id/staff-overrides",
+		"summary": "List per-staff length and price",
+		"idempotent": false,
+		"scope": "event_types:read"
+	},
+	"parityPutStaffOverride": {
+		"method": "PUT",
+		"path": "/v1/parity/event-types/:id/staff-overrides",
+		"summary": "Set per-staff length and price",
+		"idempotent": false,
+		"scope": "event_types:write"
+	},
+	"parityListClientFiles": {
+		"method": "GET",
+		"path": "/v1/parity/client-files",
+		"summary": "List a client's files",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
+	"parityUploadClientFile": {
+		"method": "POST",
+		"path": "/v1/parity/client-files",
+		"summary": "Upload a small client file",
+		"idempotent": true,
+		"scope": "bookings:write"
+	},
+	"parityGetClientFile": {
+		"method": "GET",
+		"path": "/v1/parity/client-files/:id",
+		"summary": "Download a client file",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
+	"parityStartClientFileUpload": {
+		"method": "POST",
+		"path": "/v1/parity/client-files/uploads",
+		"summary": "Start a client file upload",
+		"idempotent": true,
+		"scope": "bookings:write"
+	},
+	"parityGetClientFileLink": {
+		"method": "POST",
+		"path": "/v1/parity/client-files/:id/link",
+		"summary": "Get a client file download link",
+		"idempotent": true,
+		"scope": "bookings:read"
+	},
+	"parityDeleteClientFile": {
+		"method": "DELETE",
+		"path": "/v1/parity/client-files/:id",
+		"summary": "Delete a client file",
+		"idempotent": false,
+		"scope": "bookings:write"
+	},
+	"parityListSoapNotes": {
+		"method": "GET",
+		"path": "/v1/parity/soap-notes",
+		"summary": "List a client's SOAP notes",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
+	"paritySaveSoapNote": {
+		"method": "PUT",
+		"path": "/v1/parity/soap-notes",
+		"summary": "Save a SOAP note",
+		"idempotent": false,
+		"scope": "bookings:write"
+	},
+	"paritySignSoapNote": {
+		"method": "POST",
+		"path": "/v1/parity/soap-notes/:id/sign",
+		"summary": "Sign a SOAP note",
+		"idempotent": true,
+		"scope": "bookings:write"
+	},
+	"ideas2GetSettings": {
+		"method": "GET",
+		"path": "/v1/ideas2/settings",
+		"summary": "Get smart-scheduling settings",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"ideas2PutOrgSettings": {
+		"method": "PUT",
+		"path": "/v1/ideas2/settings/organization",
+		"summary": "Set organization smart-scheduling settings",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"ideas2PutBudget": {
+		"method": "PUT",
+		"path": "/v1/ideas2/budget",
+		"summary": "Set a weekly meeting budget",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"ideas2DeleteBudget": {
+		"method": "DELETE",
+		"path": "/v1/ideas2/budget",
+		"summary": "Remove the meeting budget",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"ideas2PutContextPack": {
+		"method": "PUT",
+		"path": "/v1/ideas2/context-pack",
+		"summary": "Set a meeting context pack",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"ideas2ListRelays": {
+		"method": "GET",
+		"path": "/v1/ideas2/relays",
+		"summary": "List relay bookings",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"ideas2CreateRelay": {
+		"method": "POST",
+		"path": "/v1/ideas2/relays",
+		"summary": "Start a relay booking",
+		"idempotent": true,
+		"scope": "organizations:write"
+	},
+	"ideas2CancelRelay": {
+		"method": "POST",
+		"path": "/v1/ideas2/relays/:id/cancel",
+		"summary": "Cancel a relay booking",
+		"idempotent": true,
+		"scope": "organizations:write"
+	},
+	"parityGetTelegram": {
+		"method": "GET",
+		"path": "/v1/parity/telegram",
+		"summary": "Get Telegram status",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"parityPutTelegram": {
+		"method": "PUT",
+		"path": "/v1/parity/telegram",
+		"summary": "Connect a Telegram bot",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"parityDeleteTelegram": {
+		"method": "DELETE",
+		"path": "/v1/parity/telegram",
+		"summary": "Disconnect the Telegram bot",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"parityCreateTelegramCode": {
+		"method": "POST",
+		"path": "/v1/parity/telegram/code",
+		"summary": "Get a Telegram link code",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"channelsGetLine": {
+		"method": "GET",
+		"path": "/v1/channels/line",
+		"summary": "Get the LINE bot",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"channelsPutLine": {
+		"method": "PUT",
+		"path": "/v1/channels/line",
+		"summary": "Connect a LINE bot",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"channelsDeleteLine": {
+		"method": "DELETE",
+		"path": "/v1/channels/line",
+		"summary": "Disconnect the LINE bot",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"channelsGetEngagement": {
+		"method": "GET",
+		"path": "/v1/channels/engagement",
+		"summary": "Get engagement settings",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"channelsPutEngagement": {
+		"method": "PUT",
+		"path": "/v1/channels/engagement",
+		"summary": "Change engagement settings",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"channelsListKnowledge": {
+		"method": "GET",
+		"path": "/v1/channels/knowledge",
+		"summary": "List chat knowledge",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"channelsCreateKnowledge": {
+		"method": "POST",
+		"path": "/v1/channels/knowledge",
+		"summary": "Add chat knowledge",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"channelsDeleteKnowledge": {
+		"method": "DELETE",
+		"path": "/v1/channels/knowledge/:id",
+		"summary": "Remove chat knowledge",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"channelsListExperiences": {
+		"method": "GET",
+		"path": "/v1/channels/experiences",
+		"summary": "List banners, offers and bots",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"channelsCreateExperience": {
+		"method": "POST",
+		"path": "/v1/channels/experiences",
+		"summary": "Create a banner, offer or bot",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"channelsUpdateExperience": {
+		"method": "PATCH",
+		"path": "/v1/channels/experiences/:id",
+		"summary": "Update a banner, offer or bot",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"channelsDeleteExperience": {
+		"method": "DELETE",
+		"path": "/v1/channels/experiences/:id",
+		"summary": "Delete a banner, offer or bot",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"channelsLiveInbox": {
+		"method": "GET",
+		"path": "/v1/channels/live/inbox",
+		"summary": "Live chat inbox",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"channelsLiveSetAvailability": {
+		"method": "PUT",
+		"path": "/v1/channels/live/availability",
+		"summary": "Set live chat availability",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"channelsLiveAccept": {
+		"method": "POST",
+		"path": "/v1/channels/live/sessions/:id/accept",
+		"summary": "Accept a live chat",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"channelsLiveJoin": {
+		"method": "POST",
+		"path": "/v1/channels/live/sessions/:id/join",
+		"summary": "Join a chat",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"channelsLiveSend": {
+		"method": "POST",
+		"path": "/v1/channels/live/sessions/:id/messages",
+		"summary": "Send a live chat message",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"channelsLiveVideo": {
+		"method": "POST",
+		"path": "/v1/channels/live/sessions/:id/video",
+		"summary": "Start a video call from chat",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"channelsLiveClose": {
+		"method": "POST",
+		"path": "/v1/channels/live/sessions/:id/close",
+		"summary": "Close a live chat",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"channelsSetPhoneNumberMode": {
+		"method": "PUT",
+		"path": "/v1/channels/phone-numbers/:id/mode",
+		"summary": "Set a number's mode",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"channelsListPhoneConnects": {
+		"method": "GET",
+		"path": "/v1/channels/phone-connects",
+		"summary": "List phone connects",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"channelsGetApple": {
+		"method": "GET",
+		"path": "/v1/channels/apple",
+		"summary": "Get Apple Messages settings",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"channelsPutApple": {
+		"method": "PUT",
+		"path": "/v1/channels/apple",
+		"summary": "Set up Apple Messages",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"channelsDeleteApple": {
+		"method": "DELETE",
+		"path": "/v1/channels/apple",
+		"summary": "Turn off Apple Messages",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"channelsListAppleThreads": {
+		"method": "GET",
+		"path": "/v1/channels/apple/threads",
+		"summary": "List Apple Messages conversations",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"channelsGetAppleThread": {
+		"method": "GET",
+		"path": "/v1/channels/apple/threads/:conversationId",
+		"summary": "Read an Apple Messages conversation",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"channelsReplyApple": {
+		"method": "POST",
+		"path": "/v1/channels/apple/threads/:conversationId",
+		"summary": "Reply in Apple Messages",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"channelsGetSettings": {
+		"method": "GET",
+		"path": "/v1/channels/settings",
+		"summary": "Get channel settings",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"channelsPutSettings": {
+		"method": "PUT",
+		"path": "/v1/channels/settings",
+		"summary": "Change channel settings",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"channelsListPhoneNumbers": {
+		"method": "GET",
+		"path": "/v1/channels/phone-numbers",
+		"summary": "List AI phone numbers",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"channelsAddPhoneNumber": {
+		"method": "POST",
+		"path": "/v1/channels/phone-numbers",
+		"summary": "Add an AI phone number",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"channelsDeletePhoneNumber": {
+		"method": "DELETE",
+		"path": "/v1/channels/phone-numbers/:id",
+		"summary": "Remove an AI phone number",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"channelsListCalls": {
+		"method": "GET",
+		"path": "/v1/channels/calls",
+		"summary": "List AI phone calls",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"channelsListChatSessions": {
+		"method": "GET",
+		"path": "/v1/channels/chat-sessions",
+		"summary": "List website chats",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"channelsGetBookingContext": {
+		"method": "GET",
+		"path": "/v1/channels/bookings/:id/context",
+		"summary": "Get invitee context",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
 	"channelsShortcutNextMeeting": {
 		"method": "GET",
 		"path": "/v1/shortcuts/next-meeting",
@@ -660,6 +1094,125 @@ var cliRoutes = {
 		"summary": "Open times, for Siri",
 		"idempotent": false,
 		"scope": "availability:read"
+	},
+	"channelsListHandoffQueue": {
+		"method": "GET",
+		"path": "/v1/channels/handoff-queue",
+		"summary": "List waiting leads",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"channelsClaimHandoff": {
+		"method": "POST",
+		"path": "/v1/channels/handoff-queue/:id/claim",
+		"summary": "Claim a waiting lead",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"channelsListNotetakerEvents": {
+		"method": "GET",
+		"path": "/v1/channels/notetaker/events",
+		"summary": "List notetaker event types",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"channelsPutNotetakerEvent": {
+		"method": "PUT",
+		"path": "/v1/channels/notetaker/events/:id",
+		"summary": "Set an event's notetaker",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"parityListTemplates": {
+		"method": "GET",
+		"path": "/v1/parity/business-templates",
+		"summary": "List shareable templates",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"parityPutTemplates": {
+		"method": "PUT",
+		"path": "/v1/parity/business-templates",
+		"summary": "Choose templates to offer",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"parityPutTemplateSync": {
+		"method": "PUT",
+		"path": "/v1/parity/business-links/:id/template-sync",
+		"summary": "Allow template pushes",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"parityListTemplateCopies": {
+		"method": "GET",
+		"path": "/v1/parity/business-links/:id/templates",
+		"summary": "List a link's templates",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"parityPutTemplateLocks": {
+		"method": "PUT",
+		"path": "/v1/parity/business-links/:id/templates/locks",
+		"summary": "Keep fields as our own",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"parityPushTemplates": {
+		"method": "POST",
+		"path": "/v1/parity/business-links/:id/push",
+		"summary": "Push templates",
+		"idempotent": true,
+		"scope": "organizations:write"
+	},
+	"parityListTeamTree": {
+		"method": "GET",
+		"path": "/v1/parity/teams",
+		"summary": "List the team tree",
+		"idempotent": false,
+		"scope": "teams:read"
+	},
+	"parityPutTeamParent": {
+		"method": "PUT",
+		"path": "/v1/parity/teams/:id/parent",
+		"summary": "Move a team",
+		"idempotent": false,
+		"scope": "teams:write"
+	},
+	"parityListBusinessLinks": {
+		"method": "GET",
+		"path": "/v1/parity/business-links",
+		"summary": "List business links",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"parityCreateBusinessLink": {
+		"method": "POST",
+		"path": "/v1/parity/business-links",
+		"summary": "Ask to see another business",
+		"idempotent": true,
+		"scope": "organizations:write"
+	},
+	"parityAcceptBusinessLink": {
+		"method": "POST",
+		"path": "/v1/parity/business-links/accept",
+		"summary": "Accept a business link",
+		"idempotent": true,
+		"scope": "organizations:write"
+	},
+	"parityDeleteBusinessLink": {
+		"method": "DELETE",
+		"path": "/v1/parity/business-links/:id",
+		"summary": "End a business link",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"parityBusinessRollup": {
+		"method": "GET",
+		"path": "/v1/parity/business-rollup",
+		"summary": "Roll up linked businesses",
+		"idempotent": false,
+		"scope": "organizations:read"
 	},
 	"orgsDeleteBookingData": {
 		"method": "POST",
@@ -850,6 +1403,41 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "audit:read"
 	},
+	"orgsListDataExports": {
+		"method": "GET",
+		"path": "/v1/data-exports",
+		"summary": "List data exports",
+		"idempotent": false,
+		"scope": "exports:read"
+	},
+	"orgsCreateDataExport": {
+		"method": "POST",
+		"path": "/v1/data-exports",
+		"summary": "Request a data export",
+		"idempotent": true,
+		"scope": "exports:read"
+	},
+	"orgsCreateDataExportLink": {
+		"method": "POST",
+		"path": "/v1/data-exports/:id/link",
+		"summary": "Get a download link",
+		"idempotent": true,
+		"scope": "exports:read"
+	},
+	"parityGetPageAccess": {
+		"method": "GET",
+		"path": "/v1/parity/event-types/:id/access",
+		"summary": "Get a page's access mode",
+		"idempotent": false,
+		"scope": "event_types:read"
+	},
+	"parityPutPageAccess": {
+		"method": "PUT",
+		"path": "/v1/parity/event-types/:id/access",
+		"summary": "Set a page's access mode",
+		"idempotent": false,
+		"scope": "event_types:write"
+	},
 	"schedulingBulkUpdateEventTypes": {
 		"method": "POST",
 		"path": "/v1/event-types/bulk-update",
@@ -870,6 +1458,48 @@ var cliRoutes = {
 		"summary": "Report a booking as spam",
 		"idempotent": true,
 		"scope": "bookings:write"
+	},
+	"schedulingListFilterViews": {
+		"method": "GET",
+		"path": "/v1/booking-views",
+		"summary": "List saved booking views",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
+	"schedulingCreateFilterView": {
+		"method": "POST",
+		"path": "/v1/booking-views",
+		"summary": "Save a booking view",
+		"idempotent": true,
+		"scope": "bookings:write"
+	},
+	"schedulingDeleteFilterView": {
+		"method": "DELETE",
+		"path": "/v1/booking-views/:id",
+		"summary": "Delete a saved booking view",
+		"idempotent": false,
+		"scope": "bookings:write"
+	},
+	"schedulingListTravel": {
+		"method": "GET",
+		"path": "/v1/travel-schedules",
+		"summary": "List travel schedules",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"schedulingCreateTravel": {
+		"method": "POST",
+		"path": "/v1/travel-schedules",
+		"summary": "Add a travel schedule",
+		"idempotent": true,
+		"scope": "availability:write"
+	},
+	"schedulingDeleteTravel": {
+		"method": "DELETE",
+		"path": "/v1/travel-schedules/:id",
+		"summary": "Remove a travel schedule",
+		"idempotent": false,
+		"scope": "availability:write"
 	},
 	"schedulingListLabels": {
 		"method": "GET",
@@ -1004,6 +1634,27 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "availability:read"
 	},
+	"hostopsCreateOutOfOffice": {
+		"method": "POST",
+		"path": "/v1/out-of-office",
+		"summary": "Add time off",
+		"idempotent": true,
+		"scope": "out_of_office:write"
+	},
+	"hostopsUpdateOutOfOffice": {
+		"method": "PUT",
+		"path": "/v1/out-of-office/:id",
+		"summary": "Change time off",
+		"idempotent": false,
+		"scope": "out_of_office:write"
+	},
+	"hostopsDeleteOutOfOffice": {
+		"method": "DELETE",
+		"path": "/v1/out-of-office/:id",
+		"summary": "Remove time off",
+		"idempotent": false,
+		"scope": "out_of_office:write"
+	},
 	"hostopsGetEventTypeHosts": {
 		"method": "GET",
 		"path": "/v1/event-types/:id/hosts",
@@ -1053,6 +1704,34 @@ var cliRoutes = {
 		"idempotent": true,
 		"scope": "bookings:write"
 	},
+	"hostopsListAssistants": {
+		"method": "GET",
+		"path": "/v1/assistants",
+		"summary": "List assistants",
+		"idempotent": false,
+		"scope": "users:read"
+	},
+	"hostopsAddAssistant": {
+		"method": "POST",
+		"path": "/v1/assistants",
+		"summary": "Add an assistant",
+		"idempotent": true,
+		"scope": "users:write"
+	},
+	"hostopsRemoveAssistant": {
+		"method": "DELETE",
+		"path": "/v1/assistants/:principalId/:assistantId",
+		"summary": "Remove an assistant",
+		"idempotent": false,
+		"scope": "users:write"
+	},
+	"hostopsPutAssistantProfile": {
+		"method": "PUT",
+		"path": "/v1/assistants/:principalId/:assistantId",
+		"summary": "Edit an executive's profile",
+		"idempotent": false,
+		"scope": "users:write"
+	},
 	"hostopsBookOnBehalf": {
 		"method": "POST",
 		"path": "/v1/bookings/on-behalf",
@@ -1066,6 +1745,41 @@ var cliRoutes = {
 		"summary": "Explain why a time is not available",
 		"idempotent": false,
 		"scope": "availability:read"
+	},
+	"crosslyListOccurrences": {
+		"method": "GET",
+		"path": "/v1/event-types/:id/occurrences",
+		"summary": "List occurrences of an event type",
+		"idempotent": false,
+		"scope": "event_types:read"
+	},
+	"crosslyCancelOccurrence": {
+		"method": "POST",
+		"path": "/v1/event-types/:id/occurrences/:occurrenceId/cancel",
+		"summary": "Cancel one occurrence",
+		"idempotent": true,
+		"scope": "event_types:write"
+	},
+	"crosslyListExternalEvents": {
+		"method": "GET",
+		"path": "/v1/external-events",
+		"summary": "List external events",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"crosslyPutExternalEvent": {
+		"method": "PUT",
+		"path": "/v1/external-events/:externalId",
+		"summary": "Create or update an external event",
+		"idempotent": false,
+		"scope": "availability:write"
+	},
+	"crosslyDeleteExternalEvent": {
+		"method": "DELETE",
+		"path": "/v1/external-events/:externalId",
+		"summary": "Delete an external event",
+		"idempotent": false,
+		"scope": "availability:write"
 	},
 	"confirmBooking": {
 		"method": "POST",
@@ -1235,6 +1949,13 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "availability:write"
 	},
+	"parityGetRouterTrigger": {
+		"method": "GET",
+		"path": "/v1/parity/record-routers/:id/trigger",
+		"summary": "Get a router's trigger link",
+		"idempotent": false,
+		"scope": "routing:read"
+	},
 	"listRoutingForms": {
 		"method": "GET",
 		"path": "/v1/routing/forms",
@@ -1360,6 +2081,13 @@ var cliRoutes = {
 		"summary": "List record assignments",
 		"idempotent": false,
 		"scope": "routing:read"
+	},
+	"routingAcceptRecordAssignment": {
+		"method": "POST",
+		"path": "/v1/routing/record-assignments/:id/accept",
+		"summary": "Accept a record assignment",
+		"idempotent": true,
+		"scope": "routing:write"
 	},
 	"routingPreviewRecordRouter": {
 		"method": "POST",
@@ -1508,6 +2236,62 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "payments:read"
 	},
+	"parityGetSmsSender": {
+		"method": "GET",
+		"path": "/v1/parity/sms-sender",
+		"summary": "Get the SMS sender",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"parityPutSmsSender": {
+		"method": "PUT",
+		"path": "/v1/parity/sms-sender",
+		"summary": "Set the SMS sender",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"parityDeleteSmsSender": {
+		"method": "DELETE",
+		"path": "/v1/parity/sms-sender",
+		"summary": "Remove the SMS sender",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"smsGetLegalDisclaimer": {
+		"method": "GET",
+		"path": "/v1/sms/legal-disclaimer",
+		"summary": "Get the SMS disclaimer",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"smsPutLegalDisclaimer": {
+		"method": "PUT",
+		"path": "/v1/sms/legal-disclaimer",
+		"summary": "Set the SMS disclaimer",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"smsListInboxThreads": {
+		"method": "GET",
+		"path": "/v1/sms/inbox",
+		"summary": "List SMS conversations",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"smsGetInboxThread": {
+		"method": "GET",
+		"path": "/v1/sms/inbox/:phone",
+		"summary": "Get an SMS conversation",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"smsInboxReply": {
+		"method": "POST",
+		"path": "/v1/sms/inbox/:phone",
+		"summary": "Reply by SMS",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
 	"getSmsSettings": {
 		"method": "GET",
 		"path": "/v1/sms/settings",
@@ -1549,6 +2333,265 @@ var cliRoutes = {
 		"summary": "List SMS opt-outs",
 		"idempotent": false,
 		"scope": "integrations:read"
+	},
+	"getSmsMyPhone": {
+		"method": "GET",
+		"path": "/v1/sms/phone",
+		"summary": "Get my phone number",
+		"idempotent": false,
+		"scope": "users:read"
+	},
+	"startSmsPhoneVerification": {
+		"method": "POST",
+		"path": "/v1/sms/phone/verifications",
+		"summary": "Verify my phone number",
+		"idempotent": true,
+		"scope": "users:write"
+	},
+	"confirmSmsPhoneVerification": {
+		"method": "POST",
+		"path": "/v1/sms/phone/verifications/:id/confirm",
+		"summary": "Confirm my phone number",
+		"idempotent": true,
+		"scope": "users:write"
+	},
+	"videoGetZoomSettings": {
+		"method": "GET",
+		"path": "/v1/event-types/:id/zoom-settings",
+		"summary": "Get Zoom meeting settings",
+		"idempotent": false,
+		"scope": "event_types:read"
+	},
+	"videoPutZoomSettings": {
+		"method": "PUT",
+		"path": "/v1/event-types/:id/zoom-settings",
+		"summary": "Set Zoom meeting settings",
+		"idempotent": false,
+		"scope": "event_types:write"
+	},
+	"videoMeetQueue": {
+		"method": "GET",
+		"path": "/v1/video/meet/queue",
+		"summary": "Get the waiting-room queue",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
+	"videoGetZoomOrg": {
+		"method": "GET",
+		"path": "/v1/video/zoom-org",
+		"summary": "Get the organization's Zoom app",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"videoPutZoomOrg": {
+		"method": "PUT",
+		"path": "/v1/video/zoom-org",
+		"summary": "Set the organization's Zoom app",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"videoDeleteZoomOrg": {
+		"method": "DELETE",
+		"path": "/v1/video/zoom-org",
+		"summary": "Remove the organization's Zoom app",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"videoGetWebinarSettings": {
+		"method": "GET",
+		"path": "/v1/event-types/:id/webinar",
+		"summary": "Get an event type's webinar",
+		"idempotent": false,
+		"scope": "event_types:read"
+	},
+	"videoPutWebinarSettings": {
+		"method": "PUT",
+		"path": "/v1/event-types/:id/webinar",
+		"summary": "Set an event type's webinar",
+		"idempotent": false,
+		"scope": "event_types:write"
+	},
+	"videoGetWebinarAccounts": {
+		"method": "GET",
+		"path": "/v1/video-connections/webinars",
+		"summary": "List webinar accounts",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"videoAuthorizeGoto": {
+		"method": "POST",
+		"path": "/v1/video-connections/goto/authorize",
+		"summary": "Start connecting GoTo Webinar",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"videoCompleteGoto": {
+		"method": "POST",
+		"path": "/v1/video-connections/goto/complete",
+		"summary": "Finish connecting GoTo Webinar",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"videoDeleteGoto": {
+		"method": "DELETE",
+		"path": "/v1/video-connections/goto",
+		"summary": "Disconnect GoTo Webinar",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"videoListConnections": {
+		"method": "GET",
+		"path": "/v1/video-connections",
+		"summary": "List video connections",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"videoAuthorizeZoom": {
+		"method": "POST",
+		"path": "/v1/video-connections/zoom/authorize",
+		"summary": "Start connecting Zoom",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"videoCompleteZoomAuthorization": {
+		"method": "POST",
+		"path": "/v1/video-connections/zoom/complete",
+		"summary": "Finish connecting Zoom",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"videoDeleteConnection": {
+		"method": "DELETE",
+		"path": "/v1/video-connections/:id",
+		"summary": "Disconnect a video account",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"videoMeetGuestLog": {
+		"method": "GET",
+		"path": "/v1/video/meet/:id/guests",
+		"summary": "List who joined a Calendoro Meet call",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"videoMeetRecordingMedia": {
+		"method": "GET",
+		"path": "/v1/video/recordings/:id/media",
+		"summary": "Play a Calendoro Meet recording",
+		"idempotent": false,
+		"scope": "recordings:read"
+	},
+	"parityListConnectors": {
+		"method": "GET",
+		"path": "/v1/parity/connectors",
+		"summary": "List connections",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"parityPutConnector": {
+		"method": "PUT",
+		"path": "/v1/parity/connectors",
+		"summary": "Save a connection",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"parityDeleteConnector": {
+		"method": "DELETE",
+		"path": "/v1/parity/connectors/:kind",
+		"summary": "Remove a connection",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"paritySyncConnector": {
+		"method": "POST",
+		"path": "/v1/parity/connectors/:kind/sync",
+		"summary": "Sync an HR system now",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"parityGetVital": {
+		"method": "GET",
+		"path": "/v1/parity/vital",
+		"summary": "Get my Vital settings",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"parityPutVital": {
+		"method": "PUT",
+		"path": "/v1/parity/vital",
+		"summary": "Set my Vital settings",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"crmListGreenhouseLinks": {
+		"method": "GET",
+		"path": "/v1/crm/greenhouse/links",
+		"summary": "List Greenhouse candidate links",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"crmCreateGreenhouseLink": {
+		"method": "POST",
+		"path": "/v1/crm/greenhouse/links",
+		"summary": "Create a Greenhouse candidate link",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"crmDeleteGreenhouseLink": {
+		"method": "DELETE",
+		"path": "/v1/crm/greenhouse/links/:id",
+		"summary": "Delete a candidate link",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"crmGetGreenhouseBooking": {
+		"method": "GET",
+		"path": "/v1/crm/greenhouse/bookings/:id",
+		"summary": "Get a booking's scorecard link",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"crmGetLinkedin": {
+		"method": "GET",
+		"path": "/v1/crm/linkedin",
+		"summary": "Get LinkedIn Lead Gen status",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"crmLinkedinAuthorize": {
+		"method": "POST",
+		"path": "/v1/crm/linkedin/authorize",
+		"summary": "Connect LinkedIn",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"crmLinkedinComplete": {
+		"method": "POST",
+		"path": "/v1/crm/linkedin/complete",
+		"summary": "Finish connecting LinkedIn",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"crmPutLinkedin": {
+		"method": "PUT",
+		"path": "/v1/crm/linkedin",
+		"summary": "Choose the ad account and routing form",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"crmDeleteLinkedin": {
+		"method": "DELETE",
+		"path": "/v1/crm/linkedin",
+		"summary": "Disconnect LinkedIn",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"crmSyncLinkedin": {
+		"method": "POST",
+		"path": "/v1/crm/linkedin/sync",
+		"summary": "Import LinkedIn leads now",
+		"idempotent": true,
+		"scope": "integrations:write"
 	},
 	"crmListConnections": {
 		"method": "GET",
@@ -1606,6 +2649,48 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "analytics:read"
 	},
+	"developerListOAuthApps": {
+		"method": "GET",
+		"path": "/v1/developer/oauth-apps",
+		"summary": "List my OAuth apps",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"developerCreateOAuthApp": {
+		"method": "POST",
+		"path": "/v1/developer/oauth-apps",
+		"summary": "Register an OAuth app",
+		"idempotent": true,
+		"scope": "organizations:write"
+	},
+	"platformCreateTenant": {
+		"method": "POST",
+		"path": "/v1/platform/tenants",
+		"summary": "Create a customer organization",
+		"idempotent": true,
+		"scope": "platform:tenants"
+	},
+	"platformListTenants": {
+		"method": "GET",
+		"path": "/v1/platform/tenants",
+		"summary": "List the organizations this app created",
+		"idempotent": false,
+		"scope": "platform:tenants"
+	},
+	"platformGetTenant": {
+		"method": "GET",
+		"path": "/v1/platform/tenants/:id",
+		"summary": "Get an organization this app created",
+		"idempotent": false,
+		"scope": "platform:tenants"
+	},
+	"platformIssueTenantTokens": {
+		"method": "POST",
+		"path": "/v1/platform/tenants/:id/tokens",
+		"summary": "Re-issue an organization's tokens",
+		"idempotent": true,
+		"scope": "platform:tenants"
+	},
 	"developerListRequestLogs": {
 		"method": "GET",
 		"path": "/v1/developer/request-logs",
@@ -1626,6 +2711,279 @@ var cliRoutes = {
 		"summary": "Send a sample webhook event",
 		"idempotent": true,
 		"scope": "webhooks:write"
+	},
+	"getSsoSettings": {
+		"method": "GET",
+		"path": "/v1/sso/settings",
+		"summary": "Get SSO settings",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"updateSsoSettings": {
+		"method": "PUT",
+		"path": "/v1/sso/settings",
+		"summary": "Change SSO settings",
+		"idempotent": false,
+		"scope": "sso:write"
+	},
+	"listSsoDomains": {
+		"method": "GET",
+		"path": "/v1/sso/domains",
+		"summary": "List SSO domains",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"createSsoDomain": {
+		"method": "POST",
+		"path": "/v1/sso/domains",
+		"summary": "Claim an SSO domain",
+		"idempotent": true,
+		"scope": "sso:write"
+	},
+	"verifySsoDomain": {
+		"method": "POST",
+		"path": "/v1/sso/domains/:id/verify",
+		"summary": "Verify an SSO domain",
+		"idempotent": true,
+		"scope": "sso:write"
+	},
+	"deleteSsoDomain": {
+		"method": "DELETE",
+		"path": "/v1/sso/domains/:id",
+		"summary": "Remove an SSO domain",
+		"idempotent": false,
+		"scope": "sso:write"
+	},
+	"listSsoConnections": {
+		"method": "GET",
+		"path": "/v1/sso/connections",
+		"summary": "List SSO connections",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"createSsoConnection": {
+		"method": "POST",
+		"path": "/v1/sso/connections",
+		"summary": "Add an SSO connection",
+		"idempotent": true,
+		"scope": "sso:write"
+	},
+	"updateSsoConnection": {
+		"method": "PATCH",
+		"path": "/v1/sso/connections/:id",
+		"summary": "Change an SSO connection",
+		"idempotent": false,
+		"scope": "sso:write"
+	},
+	"deleteSsoConnection": {
+		"method": "DELETE",
+		"path": "/v1/sso/connections/:id",
+		"summary": "Remove an SSO connection",
+		"idempotent": false,
+		"scope": "sso:write"
+	},
+	"testSsoConnection": {
+		"method": "POST",
+		"path": "/v1/sso/connections/:id/test",
+		"summary": "Test an SSO connection",
+		"idempotent": true,
+		"scope": "sso:write"
+	},
+	"ideas2ListIncidents": {
+		"method": "GET",
+		"path": "/v1/ideas2/calendar-incidents",
+		"summary": "List calendar incidents",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"parityGetDefense": {
+		"method": "GET",
+		"path": "/v1/parity/defense",
+		"summary": "Get my calendar defense",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"parityPutDefense": {
+		"method": "PUT",
+		"path": "/v1/parity/defense",
+		"summary": "Set my calendar defense",
+		"idempotent": false,
+		"scope": "availability:write"
+	},
+	"parityListMeetingChecks": {
+		"method": "GET",
+		"path": "/v1/parity/meeting-checks",
+		"summary": "Check my upcoming meetings",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"parityListDeclinedInvites": {
+		"method": "GET",
+		"path": "/v1/parity/declined-invites",
+		"summary": "List invites declined for me",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"parityListMovableMeetings": {
+		"method": "GET",
+		"path": "/v1/parity/movable-meetings",
+		"summary": "List meetings I could move",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"parityMoveMeeting": {
+		"method": "POST",
+		"path": "/v1/parity/movable-meetings/move",
+		"summary": "Move a meeting I organize",
+		"idempotent": true,
+		"scope": "bookings:write"
+	},
+	"calsyncGetAvailPrefs": {
+		"method": "GET",
+		"path": "/v1/calendar-ai/prefs",
+		"summary": "Get my availability rules",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"calsyncPutAvailPrefs": {
+		"method": "PUT",
+		"path": "/v1/calendar-ai/prefs",
+		"summary": "Set my availability rules",
+		"idempotent": false,
+		"scope": "availability:write"
+	},
+	"calsyncGetQualityRules": {
+		"method": "GET",
+		"path": "/v1/calendar-ai/quality-rules",
+		"summary": "Get meeting rules",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"calsyncPutQualityRules": {
+		"method": "PUT",
+		"path": "/v1/calendar-ai/quality-rules",
+		"summary": "Set meeting rules",
+		"idempotent": false,
+		"scope": "availability:write"
+	},
+	"calsyncListQualityChecks": {
+		"method": "GET",
+		"path": "/v1/calendar-ai/quality-checks",
+		"summary": "Check my meetings",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"calsyncListHolds": {
+		"method": "GET",
+		"path": "/v1/calendar-ai/holds",
+		"summary": "List my holds",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"calsyncCreateHolds": {
+		"method": "POST",
+		"path": "/v1/calendar-ai/holds",
+		"summary": "Hold offered times",
+		"idempotent": true,
+		"scope": "availability:write"
+	},
+	"calsyncReleaseHolds": {
+		"method": "DELETE",
+		"path": "/v1/calendar-ai/holds/:id",
+		"summary": "Release holds",
+		"idempotent": false,
+		"scope": "availability:write"
+	},
+	"calsyncListShares": {
+		"method": "GET",
+		"path": "/v1/calendar-ai/shares",
+		"summary": "List shared calendars",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"calsyncCreateShare": {
+		"method": "POST",
+		"path": "/v1/calendar-ai/shares",
+		"summary": "Invite someone to share availability",
+		"idempotent": true,
+		"scope": "availability:write"
+	},
+	"calsyncUpdateShare": {
+		"method": "PATCH",
+		"path": "/v1/calendar-ai/shares/:id",
+		"summary": "Choose event types for a shared calendar",
+		"idempotent": false,
+		"scope": "availability:write"
+	},
+	"calsyncRevokeShare": {
+		"method": "DELETE",
+		"path": "/v1/calendar-ai/shares/:id",
+		"summary": "Stop using a shared calendar",
+		"idempotent": false,
+		"scope": "availability:write"
+	},
+	"calsyncListSmartMeetings": {
+		"method": "GET",
+		"path": "/v1/calendar-ai/smart-meetings",
+		"summary": "List smart meetings",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"calsyncAddSmartMeeting": {
+		"method": "POST",
+		"path": "/v1/calendar-ai/smart-meetings",
+		"summary": "Make a meeting smart",
+		"idempotent": true,
+		"scope": "availability:write"
+	},
+	"calsyncDeleteSmartMeeting": {
+		"method": "DELETE",
+		"path": "/v1/calendar-ai/smart-meetings/:id",
+		"summary": "Stop moving a meeting",
+		"idempotent": false,
+		"scope": "availability:write"
+	},
+	"calsyncGetStats": {
+		"method": "GET",
+		"path": "/v1/calendar-ai/stats",
+		"summary": "Get my time stats",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"calsyncGetPlanner": {
+		"method": "GET",
+		"path": "/v1/calendar-ai/planner",
+		"summary": "Get my planner week",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"calsyncPlannerMove": {
+		"method": "POST",
+		"path": "/v1/calendar-ai/planner/move",
+		"summary": "Move a planner block",
+		"idempotent": true,
+		"scope": "bookings:write"
+	},
+	"calsyncGetStatus": {
+		"method": "GET",
+		"path": "/v1/calsync/status",
+		"summary": "Get calendar sync status",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"calsyncGetSettings": {
+		"method": "GET",
+		"path": "/v1/calsync/settings",
+		"summary": "Get calendar sync settings",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"calsyncUpdateSettings": {
+		"method": "PUT",
+		"path": "/v1/calsync/settings",
+		"summary": "Change calendar sync settings",
+		"idempotent": false,
+		"scope": "integrations:write"
 	},
 	"listDomains": {
 		"method": "GET",
@@ -1668,6 +3026,20 @@ var cliRoutes = {
 		"summary": "Update branding",
 		"idempotent": false,
 		"scope": "organizations:write"
+	},
+	"getDomainsLocale": {
+		"method": "GET",
+		"path": "/v1/users/me/locale",
+		"summary": "Get my language",
+		"idempotent": false,
+		"scope": "users:read"
+	},
+	"updateDomainsLocale": {
+		"method": "PUT",
+		"path": "/v1/users/me/locale",
+		"summary": "Set my language",
+		"idempotent": false,
+		"scope": "users:write"
 	},
 	"getDomainsSiteSettings": {
 		"method": "GET",
@@ -1809,6 +3181,13 @@ var cliRoutes = {
 		"idempotent": true,
 		"scope": "bookings:write"
 	},
+	"parityImportDoodle": {
+		"method": "POST",
+		"path": "/v1/parity/doodle-import",
+		"summary": "Import a Doodle poll",
+		"idempotent": true,
+		"scope": "polls:write"
+	},
 	"listPolls": {
 		"method": "GET",
 		"path": "/v1/polls",
@@ -1913,6 +3292,34 @@ var cliRoutes = {
 		"summary": "Cancel a poll's event",
 		"idempotent": true,
 		"scope": "polls:write"
+	},
+	"parityGetRoster": {
+		"method": "GET",
+		"path": "/v1/parity/class-sessions/:id/roster",
+		"summary": "Get a session's roster",
+		"idempotent": false,
+		"scope": "services:read"
+	},
+	"paritySetCheckIn": {
+		"method": "PUT",
+		"path": "/v1/parity/bookings/:id/check-in",
+		"summary": "Check someone in",
+		"idempotent": false,
+		"scope": "bookings:write"
+	},
+	"parityGetClassLayout": {
+		"method": "GET",
+		"path": "/v1/parity/classes/:id/layout",
+		"summary": "Get a class's spots",
+		"idempotent": false,
+		"scope": "services:read"
+	},
+	"parityPutClassLayout": {
+		"method": "PUT",
+		"path": "/v1/parity/classes/:id/layout",
+		"summary": "Set a class's spots",
+		"idempotent": false,
+		"scope": "services:write"
 	},
 	"servicesListServices": {
 		"method": "GET",
@@ -2068,6 +3475,139 @@ var cliRoutes = {
 		"idempotent": true,
 		"scope": "services:write"
 	},
+	"parityImportTasks": {
+		"method": "POST",
+		"path": "/v1/parity/task-imports",
+		"summary": "Import my open tasks",
+		"idempotent": true,
+		"scope": "imports:write"
+	},
+	"parityListTaskSources": {
+		"method": "GET",
+		"path": "/v1/parity/task-sources",
+		"summary": "List my synced task providers",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"parityDeleteTaskSource": {
+		"method": "DELETE",
+		"path": "/v1/parity/task-sources/:id",
+		"summary": "Stop syncing a task provider",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"aiGetAssistSettings": {
+		"method": "GET",
+		"path": "/v1/ai/assist-settings",
+		"summary": "Get assistant settings",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"aiPutAssistSettings": {
+		"method": "PUT",
+		"path": "/v1/ai/assist-settings",
+		"summary": "Set assistant settings",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"aiGetAgentDomain": {
+		"method": "GET",
+		"path": "/v1/ai/agent-domain",
+		"summary": "Get assistant domain",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"aiPutAgentDomain": {
+		"method": "PUT",
+		"path": "/v1/ai/agent-domain",
+		"summary": "Set assistant domain",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"aiVerifyAgentDomain": {
+		"method": "POST",
+		"path": "/v1/ai/agent-domain/verify",
+		"summary": "Verify assistant domain",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"aiListFollowupDrafts": {
+		"method": "GET",
+		"path": "/v1/ai/followups",
+		"summary": "List follow-up drafts",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
+	"aiSendFollowupDraft": {
+		"method": "POST",
+		"path": "/v1/ai/followups/:id/send",
+		"summary": "Send a follow-up",
+		"idempotent": true,
+		"scope": "bookings:write"
+	},
+	"aiDiscardFollowupDraft": {
+		"method": "DELETE",
+		"path": "/v1/ai/followups/:id",
+		"summary": "Discard a follow-up",
+		"idempotent": false,
+		"scope": "bookings:write"
+	},
+	"aiListEmailTemplates": {
+		"method": "GET",
+		"path": "/v1/ai/email-templates",
+		"summary": "List email templates",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"aiCreateEmailTemplate": {
+		"method": "POST",
+		"path": "/v1/ai/email-templates",
+		"summary": "Create an email template",
+		"idempotent": true,
+		"scope": "organizations:write"
+	},
+	"aiUpdateEmailTemplate": {
+		"method": "PUT",
+		"path": "/v1/ai/email-templates/:id",
+		"summary": "Update an email template",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"aiDeleteEmailTemplate": {
+		"method": "DELETE",
+		"path": "/v1/ai/email-templates/:id",
+		"summary": "Delete an email template",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"aiDraftEmailTemplate": {
+		"method": "POST",
+		"path": "/v1/ai/email-templates/draft",
+		"summary": "Draft a template with AI",
+		"idempotent": true,
+		"scope": "ai:use"
+	},
+	"aiListExceptionRequests": {
+		"method": "GET",
+		"path": "/v1/ai/exceptions",
+		"summary": "List exception requests",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
+	"aiDecideExceptionRequest": {
+		"method": "POST",
+		"path": "/v1/ai/exceptions/:id",
+		"summary": "Decide an exception",
+		"idempotent": true,
+		"scope": "bookings:write"
+	},
+	"aiSetupGenerate": {
+		"method": "POST",
+		"path": "/v1/ai/setup",
+		"summary": "Set up event types with AI",
+		"idempotent": true,
+		"scope": "ai:use"
+	},
 	"aiSendMessage": {
 		"method": "POST",
 		"path": "/v1/ai/messages",
@@ -2138,6 +3678,41 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "ai:use"
 	},
+	"aiGetEmailAgent": {
+		"method": "GET",
+		"path": "/v1/ai/email-agent",
+		"summary": "Get email agent settings",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"aiUpdateEmailAgent": {
+		"method": "PUT",
+		"path": "/v1/ai/email-agent",
+		"summary": "Change email agent settings",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"aiListEmailMessages": {
+		"method": "GET",
+		"path": "/v1/ai/email-agent/messages",
+		"summary": "List email agent messages",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"aiGetVoiceSettings": {
+		"method": "GET",
+		"path": "/v1/ai/voice-settings",
+		"summary": "Get voice agent settings",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"aiPutVoiceSettings": {
+		"method": "PUT",
+		"path": "/v1/ai/voice-settings",
+		"summary": "Change voice agent settings",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
 	"aiListVoiceCalls": {
 		"method": "GET",
 		"path": "/v1/ai/voice-calls",
@@ -2173,6 +3748,181 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "ai:use"
 	},
+	"calconnectGoogleStatus": {
+		"method": "GET",
+		"path": "/v1/calconnect/google",
+		"summary": "Get Google Workspace status",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"calconnectGoogleAuthorize": {
+		"method": "POST",
+		"path": "/v1/calconnect/google/authorize",
+		"summary": "Grant Google Workspace access",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"calconnectGoogleUpdateSettings": {
+		"method": "PATCH",
+		"path": "/v1/calconnect/google",
+		"summary": "Change Google Workspace settings",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"calconnectGoogleSyncNow": {
+		"method": "POST",
+		"path": "/v1/calconnect/google/sync",
+		"summary": "Sync Gmail and Tasks now",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"calconnectContactEmails": {
+		"method": "GET",
+		"path": "/v1/calconnect/google/contacts/:id/emails",
+		"summary": "List a contact's emails",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"calconnectListFollowups": {
+		"method": "GET",
+		"path": "/v1/calconnect/google/followups",
+		"summary": "List recommended follow-ups",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"calconnectDismissFollowup": {
+		"method": "POST",
+		"path": "/v1/calconnect/google/followups/dismiss",
+		"summary": "Dismiss a follow-up",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"calconnectFollowupTask": {
+		"method": "POST",
+		"path": "/v1/calconnect/google/followups/task",
+		"summary": "Turn a follow-up into a Google Task",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"calconnectListTasks": {
+		"method": "GET",
+		"path": "/v1/calconnect/google/tasks",
+		"summary": "List Google Tasks from Calendoro",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"calconnectBookingTask": {
+		"method": "POST",
+		"path": "/v1/calconnect/google/tasks",
+		"summary": "Add a booking to Google Tasks",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"calconnectCompleteTask": {
+		"method": "POST",
+		"path": "/v1/calconnect/google/tasks/:id/complete",
+		"summary": "Complete or reopen a task",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"calconnectListDriveUploads": {
+		"method": "GET",
+		"path": "/v1/calconnect/google/drive",
+		"summary": "List Drive copies",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"calconnectDriveCopyBooking": {
+		"method": "POST",
+		"path": "/v1/calconnect/google/drive/bookings/:id",
+		"summary": "Copy a booking to Drive",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"calconnectConnectCaldav": {
+		"method": "POST",
+		"path": "/v1/calconnect/connections/caldav",
+		"summary": "Connect a CalDAV calendar",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"calconnectConnectIcloud": {
+		"method": "POST",
+		"path": "/v1/calconnect/connections/icloud",
+		"summary": "Connect iCloud Calendar",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"calconnectConnectEws": {
+		"method": "POST",
+		"path": "/v1/calconnect/connections/ews",
+		"summary": "Connect Exchange (EWS)",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"calconnectConnectIcs": {
+		"method": "POST",
+		"path": "/v1/calconnect/connections/ics",
+		"summary": "Subscribe to an ICS feed",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"calconnectIcsReport": {
+		"method": "GET",
+		"path": "/v1/calconnect/connections/:id/ics-report",
+		"summary": "Check an ICS feed",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"calconnectListBlockRules": {
+		"method": "GET",
+		"path": "/v1/calconnect/block-rules",
+		"summary": "List block rules",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"calconnectCreateBlockRule": {
+		"method": "POST",
+		"path": "/v1/calconnect/block-rules",
+		"summary": "Add a block rule",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"calconnectDeleteBlockRule": {
+		"method": "DELETE",
+		"path": "/v1/calconnect/block-rules/:id",
+		"summary": "Delete a block rule",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"calconnectListDelegations": {
+		"method": "GET",
+		"path": "/v1/calconnect/delegations",
+		"summary": "List domain-wide delegations",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"calconnectSaveDelegation": {
+		"method": "POST",
+		"path": "/v1/calconnect/delegations",
+		"summary": "Save a domain-wide delegation",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"calconnectSyncDelegation": {
+		"method": "POST",
+		"path": "/v1/calconnect/delegations/:id/sync",
+		"summary": "Run a delegation sync",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"calconnectDeleteDelegation": {
+		"method": "DELETE",
+		"path": "/v1/calconnect/delegations/:id",
+		"summary": "Delete a delegation",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
 	"ideasGetNoShowRisk": {
 		"method": "GET",
 		"path": "/v1/ideas/bookings/:id/no-show-risk",
@@ -2180,12 +3930,47 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "bookings:read"
 	},
+	"ideas2GetFairness": {
+		"method": "GET",
+		"path": "/v1/ideas2/fairness/:id",
+		"summary": "Get a team event's fairness ledger",
+		"idempotent": false,
+		"scope": "event_types:read"
+	},
+	"ideas2ListSeries": {
+		"method": "GET",
+		"path": "/v1/ideas2/series",
+		"summary": "List recurring series",
+		"idempotent": false,
+		"scope": "event_types:read"
+	},
+	"ideas2GetTimezoneFairness": {
+		"method": "GET",
+		"path": "/v1/ideas2/series/:id/timezone-fairness",
+		"summary": "Check a series' time zone fairness",
+		"idempotent": false,
+		"scope": "event_types:read"
+	},
+	"parityLocationRollup": {
+		"method": "GET",
+		"path": "/v1/parity/location-rollup",
+		"summary": "Compare locations",
+		"idempotent": false,
+		"scope": "analytics:read"
+	},
 	"insightsGetSettings": {
 		"method": "GET",
 		"path": "/v1/insights/settings",
 		"summary": "Get feedback settings",
 		"idempotent": false,
 		"scope": "analytics:read"
+	},
+	"insightsUpdateSettings": {
+		"method": "PUT",
+		"path": "/v1/insights/settings",
+		"summary": "Change feedback settings",
+		"idempotent": false,
+		"scope": "organizations:write"
 	},
 	"insightsGetOverview": {
 		"method": "GET",
@@ -2236,12 +4021,40 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "analytics:read"
 	},
+	"insightsCreateWrongAssignment": {
+		"method": "POST",
+		"path": "/v1/insights/wrong-assignments",
+		"summary": "Report a wrong assignment",
+		"idempotent": true,
+		"scope": "routing:write"
+	},
+	"insightsResolveWrongAssignment": {
+		"method": "POST",
+		"path": "/v1/insights/wrong-assignments/:id/resolve",
+		"summary": "Resolve a wrong assignment report",
+		"idempotent": true,
+		"scope": "routing:write"
+	},
 	"insightsListHostNoShows": {
 		"method": "GET",
 		"path": "/v1/insights/host-no-shows",
 		"summary": "List host no-shows",
 		"idempotent": false,
 		"scope": "analytics:read"
+	},
+	"insightsSetHostNoShow": {
+		"method": "PUT",
+		"path": "/v1/insights/host-no-shows/:id",
+		"summary": "Mark a host no-show",
+		"idempotent": false,
+		"scope": "bookings:write"
+	},
+	"insightsClearHostNoShow": {
+		"method": "DELETE",
+		"path": "/v1/insights/host-no-shows/:id",
+		"summary": "Clear a host no-show",
+		"idempotent": false,
+		"scope": "bookings:write"
 	},
 	"ideasDryRun": {
 		"method": "POST",
@@ -2256,6 +4069,13 @@ var cliRoutes = {
 		"summary": "Replay submissions against a draft",
 		"idempotent": true,
 		"scope": "routing:read"
+	},
+	"surfacesGetMcpInfo": {
+		"method": "GET",
+		"path": "/v1/surfaces/mcp",
+		"summary": "Get MCP server details",
+		"idempotent": false,
+		"scope": "users:read"
 	},
 	"managedListAttributes": {
 		"method": "GET",
@@ -2411,6 +4231,111 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "event_types:read"
 	},
+	"importsList": {
+		"method": "GET",
+		"path": "/v1/imports",
+		"summary": "List imports",
+		"idempotent": false,
+		"scope": "imports:write"
+	},
+	"importsCreate": {
+		"method": "POST",
+		"path": "/v1/imports",
+		"summary": "Start an import",
+		"idempotent": true,
+		"scope": "imports:write"
+	},
+	"importsStartApi": {
+		"method": "POST",
+		"path": "/v1/imports/api",
+		"summary": "Import from another tool's API",
+		"idempotent": true,
+		"scope": "imports:write"
+	},
+	"importsUploadCsv": {
+		"method": "POST",
+		"path": "/v1/imports/csv",
+		"summary": "Import from CSV",
+		"idempotent": true,
+		"scope": "imports:write"
+	},
+	"importsGet": {
+		"method": "GET",
+		"path": "/v1/imports/:id",
+		"summary": "Get an import",
+		"idempotent": false,
+		"scope": "imports:write"
+	},
+	"importsCommit": {
+		"method": "POST",
+		"path": "/v1/imports/:id/commit",
+		"summary": "Commit a dry run",
+		"idempotent": true,
+		"scope": "imports:write"
+	},
+	"importsRollback": {
+		"method": "POST",
+		"path": "/v1/imports/:id/rollback",
+		"summary": "Roll back an import",
+		"idempotent": true,
+		"scope": "imports:write"
+	},
+	"linkAliasesCreate": {
+		"method": "POST",
+		"path": "/v1/link-aliases",
+		"summary": "Create a link alias",
+		"idempotent": true,
+		"scope": "event_types:write"
+	},
+	"linkAliasesBulk": {
+		"method": "POST",
+		"path": "/v1/link-aliases/bulk",
+		"summary": "Create link aliases in bulk",
+		"idempotent": true,
+		"scope": "event_types:write"
+	},
+	"linkAliasesList": {
+		"method": "GET",
+		"path": "/v1/link-aliases",
+		"summary": "List link aliases",
+		"idempotent": false,
+		"scope": "event_types:read"
+	},
+	"linkAliasesDelete": {
+		"method": "DELETE",
+		"path": "/v1/link-aliases/:id",
+		"summary": "Delete a link alias",
+		"idempotent": false,
+		"scope": "event_types:write"
+	},
+	"calendarFeedsList": {
+		"method": "GET",
+		"path": "/v1/calendar-feeds",
+		"summary": "List calendar feeds",
+		"idempotent": false,
+		"scope": "availability:read"
+	},
+	"calendarFeedsCreate": {
+		"method": "POST",
+		"path": "/v1/calendar-feeds",
+		"summary": "Create a calendar feed",
+		"idempotent": true,
+		"scope": "calendar_feeds:write"
+	},
+	"calendarFeedsRotate": {
+		"method": "POST",
+		"path": "/v1/calendar-feeds/:id/rotate",
+		"summary": "Rotate a calendar feed URL",
+		"idempotent": true,
+		"scope": "calendar_feeds:write"
+	},
+	"calendarFeedsDelete": {
+		"method": "DELETE",
+		"path": "/v1/calendar-feeds/:id",
+		"summary": "Delete a calendar feed",
+		"idempotent": false,
+		"scope": "calendar_feeds:write"
+	},
 	"ideasIssueReceipt": {
 		"method": "POST",
 		"path": "/v1/ideas/bookings/:id/receipt",
@@ -2418,12 +4343,82 @@ var cliRoutes = {
 		"idempotent": true,
 		"scope": "bookings:write"
 	},
+	"trustGetLegal": {
+		"method": "GET",
+		"path": "/v1/trust/legal",
+		"summary": "Get booking page privacy settings",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"trustPutLegal": {
+		"method": "PUT",
+		"path": "/v1/trust/legal",
+		"summary": "Set booking page privacy settings",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
 	"trustListSendLog": {
 		"method": "GET",
 		"path": "/v1/trust/send-log",
 		"summary": "List sent messages",
 		"idempotent": false,
 		"scope": "integrations:read"
+	},
+	"trustCheckLinks": {
+		"method": "POST",
+		"path": "/v1/trust/check-links",
+		"summary": "Check links",
+		"idempotent": true,
+		"scope": "event_types:read"
+	},
+	"trustGetSettings": {
+		"method": "GET",
+		"path": "/v1/trust/settings",
+		"summary": "Get booking protection settings",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"trustUpdateSettings": {
+		"method": "PUT",
+		"path": "/v1/trust/settings",
+		"summary": "Change booking protection settings",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"trustGetHipaa": {
+		"method": "GET",
+		"path": "/v1/trust/hipaa",
+		"summary": "Get HIPAA mode",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"trustSetHipaa": {
+		"method": "PUT",
+		"path": "/v1/trust/hipaa",
+		"summary": "Turn HIPAA mode on or off",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"trustListBlocklist": {
+		"method": "GET",
+		"path": "/v1/trust/blocklist",
+		"summary": "List the blocklist",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"trustAddBlocklist": {
+		"method": "POST",
+		"path": "/v1/trust/blocklist",
+		"summary": "Block an email or domain",
+		"idempotent": true,
+		"scope": "organizations:write"
+	},
+	"trustRemoveBlocklist": {
+		"method": "DELETE",
+		"path": "/v1/trust/blocklist/:id",
+		"summary": "Unblock an email or domain",
+		"idempotent": false,
+		"scope": "organizations:write"
 	},
 	"trustExportAuditLogs": {
 		"method": "GET",
@@ -2438,6 +4433,125 @@ var cliRoutes = {
 		"summary": "Erase an invitee",
 		"idempotent": true,
 		"scope": "organizations:write"
+	},
+	"trustGetSmtp": {
+		"method": "GET",
+		"path": "/v1/trust/smtp",
+		"summary": "Get custom SMTP",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"trustPutSmtp": {
+		"method": "PUT",
+		"path": "/v1/trust/smtp",
+		"summary": "Set custom SMTP",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"trustDeleteSmtp": {
+		"method": "DELETE",
+		"path": "/v1/trust/smtp",
+		"summary": "Remove custom SMTP",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"trustTestSmtp": {
+		"method": "POST",
+		"path": "/v1/trust/smtp/test",
+		"summary": "Test custom SMTP",
+		"idempotent": true,
+		"scope": "organizations:write"
+	},
+	"trustGetMailSender": {
+		"method": "GET",
+		"path": "/v1/trust/mail-sender",
+		"summary": "Get mail sender",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"trustAuthorizeMailSender": {
+		"method": "POST",
+		"path": "/v1/trust/mail-sender/:provider/authorize",
+		"summary": "Start connecting a mail sender",
+		"idempotent": true,
+		"scope": "organizations:write"
+	},
+	"trustCompleteMailSender": {
+		"method": "POST",
+		"path": "/v1/trust/mail-sender/:provider/complete",
+		"summary": "Finish connecting a mail sender",
+		"idempotent": true,
+		"scope": "organizations:write"
+	},
+	"trustDeleteMailSender": {
+		"method": "DELETE",
+		"path": "/v1/trust/mail-sender",
+		"summary": "Disconnect the mail sender",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"trustGetLdap": {
+		"method": "GET",
+		"path": "/v1/trust/ldap",
+		"summary": "Get LDAP settings",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"trustPutLdap": {
+		"method": "PUT",
+		"path": "/v1/trust/ldap",
+		"summary": "Set LDAP settings",
+		"idempotent": false,
+		"scope": "sso:write"
+	},
+	"trustDeleteLdap": {
+		"method": "DELETE",
+		"path": "/v1/trust/ldap",
+		"summary": "Remove LDAP settings",
+		"idempotent": false,
+		"scope": "sso:write"
+	},
+	"trustTestLdap": {
+		"method": "POST",
+		"path": "/v1/trust/ldap/test",
+		"summary": "Test LDAP settings",
+		"idempotent": true,
+		"scope": "sso:write"
+	},
+	"recordingsListRecapShares": {
+		"method": "GET",
+		"path": "/v1/recordings/:id/shares",
+		"summary": "List recap shares",
+		"idempotent": false,
+		"scope": "recordings:read"
+	},
+	"recordingsShareRecap": {
+		"method": "POST",
+		"path": "/v1/recordings/:id/shares",
+		"summary": "Share a recap",
+		"idempotent": true,
+		"scope": "bookings:write"
+	},
+	"recordingsRevokeRecapShare": {
+		"method": "DELETE",
+		"path": "/v1/recordings/:id/shares/:shareId",
+		"summary": "Stop sharing a recap",
+		"idempotent": false,
+		"scope": "bookings:write"
+	},
+	"recordingsListSharedRecaps": {
+		"method": "GET",
+		"path": "/v1/recaps/shared",
+		"summary": "List recaps shared with me",
+		"idempotent": false,
+		"scope": "recordings:read"
+	},
+	"recordingsPushRecapToCrm": {
+		"method": "POST",
+		"path": "/v1/recordings/:id/crm",
+		"summary": "Send a recap to the CRM",
+		"idempotent": true,
+		"scope": "integrations:write"
 	},
 	"recordingsList": {
 		"method": "GET",
@@ -2474,6 +4588,174 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "bookings:write"
 	},
+	"recordingsListEventSettings": {
+		"method": "GET",
+		"path": "/v1/recordings-settings/event-types",
+		"summary": "List recording settings per event",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"recordingsPutEventSettings": {
+		"method": "PUT",
+		"path": "/v1/recordings-settings/event-types/:id",
+		"summary": "Set an event's recording settings",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"recordingsProviderStatus": {
+		"method": "GET",
+		"path": "/v1/recordings-settings/providers",
+		"summary": "Get recording provider status",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"recordingsListConnections": {
+		"method": "GET",
+		"path": "/v1/recordings-settings/connections",
+		"summary": "List recording connections",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"recordingsAuthorizeWebex": {
+		"method": "POST",
+		"path": "/v1/recordings-settings/connections/webex/authorize",
+		"summary": "Start connecting Webex",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"recordingsCompleteWebex": {
+		"method": "POST",
+		"path": "/v1/recordings-settings/connections/webex/complete",
+		"summary": "Finish connecting Webex",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"recordingsDeleteConnection": {
+		"method": "DELETE",
+		"path": "/v1/recordings-settings/connections/:id",
+		"summary": "Disconnect a recording account",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"recordingsListRoomCredentials": {
+		"method": "GET",
+		"path": "/v1/recordings-settings/rooms",
+		"summary": "List connected room providers",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"recordingsPutRoomCredential": {
+		"method": "PUT",
+		"path": "/v1/recordings-settings/rooms",
+		"summary": "Connect a room provider",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"recordingsDeleteRoomCredential": {
+		"method": "DELETE",
+		"path": "/v1/recordings-settings/rooms/:provider",
+		"summary": "Disconnect a room provider",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"recordingsAuthorizeRoom": {
+		"method": "POST",
+		"path": "/v1/recordings-settings/rooms/:provider/authorize",
+		"summary": "Start connecting a room provider by OAuth",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"recordingsCompleteRoom": {
+		"method": "POST",
+		"path": "/v1/recordings-settings/rooms/:provider/complete",
+		"summary": "Finish connecting a room provider by OAuth",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"recordingsAuthorizeRingcentral": {
+		"method": "POST",
+		"path": "/v1/recordings-settings/connections/ringcentral/authorize",
+		"summary": "Start connecting RingCentral Video",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"recordingsCompleteRingcentral": {
+		"method": "POST",
+		"path": "/v1/recordings-settings/connections/ringcentral/complete",
+		"summary": "Finish connecting RingCentral Video",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"recordingsGetRetention": {
+		"method": "GET",
+		"path": "/v1/recordings-settings/retention",
+		"summary": "Get recording retention",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"recordingsPutRetention": {
+		"method": "PUT",
+		"path": "/v1/recordings-settings/retention",
+		"summary": "Set recording retention",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"recordingsAuthorizeCalendarScopes": {
+		"method": "POST",
+		"path": "/v1/recordings-settings/calendar-scopes/:provider/authorize",
+		"summary": "Grant recording calendar access",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"recordingsGetInstantSettings": {
+		"method": "GET",
+		"path": "/v1/recordings-settings/instant",
+		"summary": "Get instant meeting settings",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"recordingsPutInstantSettings": {
+		"method": "PUT",
+		"path": "/v1/recordings-settings/instant",
+		"summary": "Set instant meeting settings",
+		"idempotent": false,
+		"scope": "integrations:write"
+	},
+	"recordingsListInstantRequests": {
+		"method": "GET",
+		"path": "/v1/recordings-instant/requests",
+		"summary": "List instant meeting requests",
+		"idempotent": false,
+		"scope": "integrations:read"
+	},
+	"recordingsAcceptInstant": {
+		"method": "POST",
+		"path": "/v1/recordings-instant/requests/:id/accept",
+		"summary": "Accept an instant meeting",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"recordingsDeclineInstant": {
+		"method": "POST",
+		"path": "/v1/recordings-instant/requests/:id/decline",
+		"summary": "Decline an instant meeting",
+		"idempotent": true,
+		"scope": "integrations:write"
+	},
+	"parityGetVenmo": {
+		"method": "GET",
+		"path": "/v1/parity/venmo",
+		"summary": "Get the Venmo setting",
+		"idempotent": false,
+		"scope": "payments:read"
+	},
+	"parityPutVenmo": {
+		"method": "PUT",
+		"path": "/v1/parity/venmo",
+		"summary": "Set the Venmo setting",
+		"idempotent": false,
+		"scope": "payments:write"
+	},
 	"commerceGetSettings": {
 		"method": "GET",
 		"path": "/v1/commerce/settings",
@@ -2494,6 +4776,20 @@ var cliRoutes = {
 		"summary": "Get PayPal status",
 		"idempotent": false,
 		"scope": "payments:read"
+	},
+	"commerceConnectPaypal": {
+		"method": "PUT",
+		"path": "/v1/commerce/paypal",
+		"summary": "Connect PayPal",
+		"idempotent": false,
+		"scope": "payments:write"
+	},
+	"commerceDisconnectPaypal": {
+		"method": "DELETE",
+		"path": "/v1/commerce/paypal",
+		"summary": "Disconnect PayPal",
+		"idempotent": false,
+		"scope": "payments:write"
 	},
 	"commerceListClasses": {
 		"method": "GET",
@@ -2702,6 +4998,13 @@ var cliRoutes = {
 		"method": "POST",
 		"path": "/v1/commerce/invoices/:id/record-payment",
 		"summary": "Record an offline payment",
+		"idempotent": true,
+		"scope": "payments:write"
+	},
+	"commerceChargeInvoiceCard": {
+		"method": "POST",
+		"path": "/v1/commerce/invoices/:id/charge-card",
+		"summary": "Charge a saved card",
 		"idempotent": true,
 		"scope": "payments:write"
 	},
@@ -3097,6 +5400,27 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "services:read"
 	},
+	"retailMyClock": {
+		"method": "GET",
+		"path": "/v1/retail/clock",
+		"summary": "Get my clock state",
+		"idempotent": false,
+		"scope": "services:read"
+	},
+	"retailClockIn": {
+		"method": "POST",
+		"path": "/v1/retail/clock/in",
+		"summary": "Clock in",
+		"idempotent": true,
+		"scope": "services:write"
+	},
+	"retailClockOut": {
+		"method": "POST",
+		"path": "/v1/retail/clock/out",
+		"summary": "Clock out",
+		"idempotent": true,
+		"scope": "services:write"
+	},
 	"retailListTimeEntries": {
 		"method": "GET",
 		"path": "/v1/retail/time-entries",
@@ -3363,6 +5687,20 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "services:write"
 	},
+	"parityGetFollowups": {
+		"method": "GET",
+		"path": "/v1/parity/followups",
+		"summary": "Get automatic follow-ups",
+		"idempotent": false,
+		"scope": "event_types:read"
+	},
+	"parityPutFollowups": {
+		"method": "PUT",
+		"path": "/v1/parity/followups",
+		"summary": "Set automatic follow-ups",
+		"idempotent": false,
+		"scope": "event_types:write"
+	},
 	"listWorkflows": {
 		"method": "GET",
 		"path": "/v1/workflows",
@@ -3552,6 +5890,34 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "bookings:read"
 	},
+	"appsHookRecent": {
+		"method": "GET",
+		"path": "/v1/apps/hooks/recent/:event",
+		"summary": "Recent payloads of an event",
+		"idempotent": false,
+		"scope": "webhooks:read"
+	},
+	"appsSearchBookings": {
+		"method": "GET",
+		"path": "/v1/search/bookings",
+		"summary": "Search bookings",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
+	"appsSearchContacts": {
+		"method": "GET",
+		"path": "/v1/search/contacts",
+		"summary": "Search contacts",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
+	"appsSearchEventTypes": {
+		"method": "GET",
+		"path": "/v1/search/event-types",
+		"summary": "Search event types",
+		"idempotent": false,
+		"scope": "event_types:read"
+	},
 	"appsListTracking": {
 		"method": "GET",
 		"path": "/v1/apps/tracking",
@@ -3572,6 +5938,104 @@ var cliRoutes = {
 		"summary": "Set an event's analytics tags",
 		"idempotent": false,
 		"scope": "event_types:write"
+	},
+	"appsGiphySearch": {
+		"method": "GET",
+		"path": "/v1/apps/giphy/search",
+		"summary": "Search Giphy",
+		"idempotent": false,
+		"scope": "users:read"
+	},
+	"appsGetWeather": {
+		"method": "GET",
+		"path": "/v1/apps/weather",
+		"summary": "Get weather in your calendar",
+		"idempotent": false,
+		"scope": "users:read"
+	},
+	"appsPutWeather": {
+		"method": "PUT",
+		"path": "/v1/apps/weather",
+		"summary": "Set weather in your calendar",
+		"idempotent": false,
+		"scope": "users:write"
+	},
+	"appsDeleteWeather": {
+		"method": "DELETE",
+		"path": "/v1/apps/weather",
+		"summary": "Remove weather in your calendar",
+		"idempotent": false,
+		"scope": "users:write"
+	},
+	"appsWeatherPlaces": {
+		"method": "GET",
+		"path": "/v1/apps/weather/places",
+		"summary": "Find a place for the weather",
+		"idempotent": false,
+		"scope": "users:read"
+	},
+	"billingGetOverview": {
+		"method": "GET",
+		"path": "/v1/billing",
+		"summary": "Get subscription overview",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"billingListInvoices": {
+		"method": "GET",
+		"path": "/v1/billing/invoices",
+		"summary": "List subscription invoices",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"parityListContactLists": {
+		"method": "GET",
+		"path": "/v1/parity/contact-lists",
+		"summary": "List contact lists",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
+	"parityCreateContactList": {
+		"method": "POST",
+		"path": "/v1/parity/contact-lists",
+		"summary": "Create a contact list",
+		"idempotent": true,
+		"scope": "bookings:write"
+	},
+	"paritySetListMembers": {
+		"method": "PUT",
+		"path": "/v1/parity/contact-lists/:id/members",
+		"summary": "Set a list's members",
+		"idempotent": false,
+		"scope": "bookings:write"
+	},
+	"parityDeleteContactList": {
+		"method": "DELETE",
+		"path": "/v1/parity/contact-lists/:id",
+		"summary": "Delete a contact list",
+		"idempotent": false,
+		"scope": "bookings:write"
+	},
+	"parityListReminders": {
+		"method": "GET",
+		"path": "/v1/parity/contact-reminders",
+		"summary": "List my contact reminders",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
+	"parityCreateReminder": {
+		"method": "POST",
+		"path": "/v1/parity/contact-reminders",
+		"summary": "Add a contact reminder",
+		"idempotent": true,
+		"scope": "bookings:write"
+	},
+	"parityDeleteReminder": {
+		"method": "DELETE",
+		"path": "/v1/parity/contact-reminders/:id",
+		"summary": "Remove a contact reminder",
+		"idempotent": false,
+		"scope": "bookings:write"
 	},
 	"contactsListFieldDefs": {
 		"method": "GET",
@@ -3594,10 +6058,66 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "bookings:write"
 	},
+	"contactsListViews": {
+		"method": "GET",
+		"path": "/v1/contacts/views",
+		"summary": "List saved contact views",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
+	"contactsCreateView": {
+		"method": "POST",
+		"path": "/v1/contacts/views",
+		"summary": "Save a contact view",
+		"idempotent": true,
+		"scope": "bookings:write"
+	},
+	"contactsDeleteView": {
+		"method": "DELETE",
+		"path": "/v1/contacts/views/:id",
+		"summary": "Delete a saved contact view",
+		"idempotent": false,
+		"scope": "bookings:write"
+	},
+	"contactsCreateSmartList": {
+		"method": "POST",
+		"path": "/v1/contacts/smart-lists",
+		"summary": "Create a smart list",
+		"idempotent": true,
+		"scope": "bookings:write"
+	},
+	"contactsListAutomations": {
+		"method": "GET",
+		"path": "/v1/contacts/automations",
+		"summary": "List contact automations",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
+	"contactsCreateAutomation": {
+		"method": "POST",
+		"path": "/v1/contacts/automations",
+		"summary": "Add a contact automation",
+		"idempotent": true,
+		"scope": "bookings:write"
+	},
+	"contactsDeleteAutomation": {
+		"method": "DELETE",
+		"path": "/v1/contacts/automations/:id",
+		"summary": "Delete a contact automation",
+		"idempotent": false,
+		"scope": "bookings:write"
+	},
 	"contactsCard": {
 		"method": "GET",
 		"path": "/v1/contacts/card",
 		"summary": "Get a contact card",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
+	"contactsFocus": {
+		"method": "GET",
+		"path": "/v1/contacts/focus",
+		"summary": "Get Today's Focus",
 		"idempotent": false,
 		"scope": "bookings:read"
 	},
@@ -3713,6 +6233,20 @@ var cliRoutes = {
 		"idempotent": false,
 		"scope": "bookings:read"
 	},
+	"contactsGdprExport": {
+		"method": "GET",
+		"path": "/v1/contacts/:id/gdpr-export",
+		"summary": "Export a contact's data",
+		"idempotent": false,
+		"scope": "bookings:read"
+	},
+	"parityCreateGroupLink": {
+		"method": "POST",
+		"path": "/v1/parity/group-links",
+		"summary": "Create a group link",
+		"idempotent": true,
+		"scope": "event_types:write"
+	},
 	"getGroupLinkSettings": {
 		"method": "GET",
 		"path": "/v1/links/group-settings",
@@ -3796,6 +6330,132 @@ var cliRoutes = {
 		"summary": "Revoke a scheduling link",
 		"idempotent": false,
 		"scope": "event_types:write"
+	},
+	"adminActiveAnnouncements": {
+		"method": "GET",
+		"path": "/v1/announcements",
+		"summary": "List current announcements",
+		"idempotent": false,
+		"scope": "users:read"
+	},
+	"listNotifyNotifications": {
+		"method": "GET",
+		"path": "/v1/notify/notifications",
+		"summary": "List notifications",
+		"idempotent": false,
+		"scope": "users:read"
+	},
+	"getNotifyUnreadCount": {
+		"method": "GET",
+		"path": "/v1/notify/notifications/unread-count",
+		"summary": "Count unread notifications",
+		"idempotent": false,
+		"scope": "users:read"
+	},
+	"markNotifyRead": {
+		"method": "POST",
+		"path": "/v1/notify/notifications/:id/read",
+		"summary": "Mark a notification read",
+		"idempotent": true,
+		"scope": "users:write"
+	},
+	"markNotifyAllRead": {
+		"method": "POST",
+		"path": "/v1/notify/notifications/read-all",
+		"summary": "Mark all notifications read",
+		"idempotent": true,
+		"scope": "users:write"
+	},
+	"getNotifyPreferences": {
+		"method": "GET",
+		"path": "/v1/notify/preferences",
+		"summary": "Get notification preferences",
+		"idempotent": false,
+		"scope": "users:read"
+	},
+	"putNotifyPreferences": {
+		"method": "PUT",
+		"path": "/v1/notify/preferences",
+		"summary": "Set notification preferences",
+		"idempotent": false,
+		"scope": "users:write"
+	},
+	"getNotifyPushConfig": {
+		"method": "GET",
+		"path": "/v1/notify/push",
+		"summary": "Get browser push settings",
+		"idempotent": false,
+		"scope": "users:read"
+	},
+	"subscribeNotifyPush": {
+		"method": "POST",
+		"path": "/v1/notify/push/subscriptions",
+		"summary": "Subscribe a browser to push",
+		"idempotent": true,
+		"scope": "users:write"
+	},
+	"subscribeNotifyNativePush": {
+		"method": "POST",
+		"path": "/v1/notify/push/native",
+		"summary": "Register a device for native push",
+		"idempotent": true,
+		"scope": "users:write"
+	},
+	"unsubscribeNotifyPush": {
+		"method": "POST",
+		"path": "/v1/notify/push/unsubscribe",
+		"summary": "Unsubscribe a browser from push",
+		"idempotent": true,
+		"scope": "users:write"
+	},
+	"testNotifyPush": {
+		"method": "POST",
+		"path": "/v1/notify/push/test",
+		"summary": "Send a test push",
+		"idempotent": true,
+		"scope": "users:write"
+	},
+	"marketingGetOnboarding": {
+		"method": "GET",
+		"path": "/v1/onboarding",
+		"summary": "Get onboarding progress",
+		"idempotent": false,
+		"scope": "users:read"
+	},
+	"marketingPutOnboarding": {
+		"method": "PUT",
+		"path": "/v1/onboarding",
+		"summary": "Save onboarding progress",
+		"idempotent": false,
+		"scope": "users:write"
+	},
+	"accountsGetOrganizationPolicy": {
+		"method": "GET",
+		"path": "/v1/organization/policy",
+		"summary": "Get the security policy",
+		"idempotent": false,
+		"scope": "organizations:read"
+	},
+	"accountsPutOrganizationPolicy": {
+		"method": "PUT",
+		"path": "/v1/organization/policy",
+		"summary": "Set the security policy",
+		"idempotent": false,
+		"scope": "organizations:write"
+	},
+	"accountsGet": {
+		"method": "GET",
+		"path": "/v1/account",
+		"summary": "Get account status",
+		"idempotent": false,
+		"scope": "users:read"
+	},
+	"accountsSetOrganizationSecurity": {
+		"method": "PUT",
+		"path": "/v1/organization/security",
+		"summary": "Set organization security",
+		"idempotent": false,
+		"scope": "organizations:write"
 	}
 };
 // packages/cli/src/main.ts
@@ -3898,7 +6558,7 @@ function resolveSession(p, io, config, path) {
 	const named = flagString(p, "profile") ?? io.env["CALENDORO_PROFILE"];
 	const key = named ? void 0 : io.env["CALENDORO_API_KEY"];
 	if (key) {
-		const apiUrl = flagString(p, "api-url") ?? io.env["CALENDORO_API_URL"] ?? "https://api.calendoro.app";
+		const apiUrl = flagString(p, "api-url") ?? io.env["CALENDORO_API_URL"] ?? "https://api.calendoro.com";
 		assertSafeApiUrl(apiUrl);
 		return {
 			profile: {
@@ -3989,7 +6649,7 @@ async function runOperation(op, route, positional, p, io, s) {
 	return render(await call(s, input), io, p.flags["json"] === true);
 }
 async function login(p, io, config, path) {
-	const apiUrl = (flagString(p, "api-url") ?? io.env["CALENDORO_API_URL"] ?? "https://api.calendoro.app").replace(/\/+$/, "");
+	const apiUrl = (flagString(p, "api-url") ?? io.env["CALENDORO_API_URL"] ?? "https://api.calendoro.com").replace(/\/+$/, "");
 	assertSafeApiUrl(apiUrl);
 	const name = flagString(p, "profile") ?? config.current;
 	const given = p.flags["api-key"];
@@ -4119,7 +6779,7 @@ function mcpCommand(p, io, config, path) {
 	const key = io.env["CALENDORO_API_KEY"];
 	const profile = config.profiles[flagString(p, "profile") ?? config.current];
 	const apiKey = key ?? (profile?.kind === "api_key" ? profile.token : void 0);
-	const apiUrl = (flagString(p, "api-url") ?? io.env["CALENDORO_API_URL"] ?? profile?.apiUrl ?? "https://api.calendoro.app").replace(/\/+$/, "");
+	const apiUrl = (flagString(p, "api-url") ?? io.env["CALENDORO_API_URL"] ?? profile?.apiUrl ?? "https://api.calendoro.com").replace(/\/+$/, "");
 	assertSafeApiUrl(apiUrl);
 	const entry = mcpServerEntry(client, apiUrl, apiKey);
 	const prompted = client === "vscode" && apiKey !== void 0;
